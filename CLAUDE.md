@@ -62,6 +62,22 @@ website/              # Landing page
    - Do NOT use `utils/resume_formatter.save_pdf()` — it dumps raw markdown text without rendering
 5. NEVER skip MD and go directly to PDF
 
+## Daily Job Application Workflow (CRITICAL)
+
+**Platform order (fixed):** LinkedIn → Wellfound + YC Jobs → 小羚不卷/茶蛋/小红书官网 → SmartDeer + Boss直聘
+
+### YC Jobs — 5-Step Process
+
+1. **Search & filter** — ycombinator.com/jobs, search growth/marketing/operations. **Prioritize fully remote or APAC remote** (SG/HK/IN). **Exclude US-base** unless visa sponsorship explicitly stated.
+2. **Match scoring** — 6-dimension 10-point rubric (行业/职能/硬性/年限/语言/技能). ≥7 = priority, 5-6 = candidate, <5 = skip.
+3. **Deep research** — open website, trial product 5 min, search for YC launch posts, media coverage, podcasts. Understand: what it does, who it sells to, what stage, consumer brands/subsidiaries.
+4. **Find founder & draft outreach** — find founder X account from YC page or website. Watch recent tweets. Draft X DM or email: product impression + what you can do + data-backed proof.
+5. **X DM first, email/YC apply as backup** — YC founders are highly active on X; DM response rate >> official application.
+
+### YC Cold Outreach — Iteration Rule
+
+If email/DM gets no reply: **do NOT revisit the first draft**. Redraft from scratch each time based on latest thinking. Avoid anchoring on old framework.
+
 ## Common tasks
 
 - **Add a new feature**: Create `agent/feature.py` with a `run_feature()` entry, add menu item in `main.py`

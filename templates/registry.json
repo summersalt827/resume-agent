@@ -1,0 +1,47 @@
+{
+  "templates": [
+    {
+      "name": "fintech",
+      "label": "Fintech / Payments / Securities",
+      "format": "markdown",
+      "path": "fintech/resume.md",
+      "description": "Optimized for fintech roles: AUM metrics, KYC/AML compliance, trading platform operations, regulatory experience",
+      "keywords": ["fintech", "payments", "securities", "banking", "trading", "KYC", "AML", "compliance"],
+      "default": true
+    },
+    {
+      "name": "web3",
+      "label": "Web3 / Crypto / DeFi",
+      "format": "markdown",
+      "path": "web3/resume.md",
+      "description": "Web3-native resume: exchange operations, on-chain metrics, token/DAO experience, community growth",
+      "keywords": ["web3", "crypto", "blockchain", "DeFi", "exchange", "token", "DAO"]
+    },
+    {
+      "name": "ai",
+      "label": "AI / ML / Data Science",
+      "format": "markdown",
+      "path": "ai/resume.md",
+      "description": "AI/ML product resume: AI product launch metrics, model deployment, data pipeline, Claude Code workflow",
+      "keywords": ["AI", "ML", "data science", "LLM", "Claude", "Copilot", "analytics"]
+    },
+    {
+      "name": "general",
+      "label": "General / Universal",
+      "format": "markdown",
+      "path": "general/resume.md",
+      "description": "One-size-fits-all resume for roles without strong industry tilt",
+      "keywords": ["general", "operations", "growth", "marketing"],
+      "default": false
+    },
+    {
+      "name": "latex-fintech",
+      "label": "LaTeX — Fintech Professional",
+      "format": "latex",
+      "path": "latex/fintech.tex",
+      "description": "LaTeX template for fintech: moderncv style, Inter + Source Code Pro fonts, skills heatmap, metrics sidebar",
+      "keywords": ["fintech", "latex", "professional", "banking"],
+      "default": false
+    }
+  ]
+}

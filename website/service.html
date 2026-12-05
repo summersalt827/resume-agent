@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历定制服务 — AI 驱动的求职助攻</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --fg: #141413;
+  --fg-secondary: #3a3a35;
+  --fg-muted: #8a8983;
+  --accent: #d94f1a;
+  --accent-light: #fff6f2;
+  --border: #e8e6dc;
+  --stripe: #faf9f5;
+  --dark: #1a1918;
+}
+
+body {
+  font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #fff;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+nav .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+nav .logo span { color: var(--accent); }
+nav a { font-size: 13px; color: var(--fg-muted); text-decoration: none; margin-left: 24px; font-weight: 500; }
+nav a:hover { color: var(--fg); }
+
+.hero {
+  text-align: center; padding: 72px 32px 56px;
+  max-width: 720px; margin: 0 auto;
+}
+.hero .badge {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 3px;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 24px;
+}
+.hero h1 { font-size: 44px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.15; }
+.hero h1 .accent { color: var(--accent); }
+.hero p { font-size: 18px; color: var(--fg-muted); margin-top: 20px; line-height: 1.6; }
+.hero .cta {
+  display: inline-block; margin-top: 32px;
+  background: var(--fg); color: #fff;
+  padding: 14px 36px; border-radius: 12px;
+  font-size: 16px; font-weight: 700; text-decoration: none;
+}
+.hero .cta:hover { background: var(--accent); }
+.hero .note { font-size: 12px; color: var(--fg-muted); margin-top: 12px; }
+
+section { max-width: 860px; margin: 0 auto 72px; padding: 0 32px; }
+section h2 {
+  font-size: 28px; font-weight: 800; letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+section h2 .accent { color: var(--accent); }
+section .intro { font-size: 15px; color: var(--fg-muted); margin-bottom: 36px; line-height: 1.5; }
+
+/* Pricing */
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 14px; margin: 24px 0;
+}
+.price-card {
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 28px 24px; display: flex; flex-direction: column;
+  position: relative;
+}
+.price-card.featured {
+  border: 2px solid var(--accent);
+  box-shadow: 0 8px 24px rgba(217,79,26,0.10);
+}
+.price-card .tag {
+  position: absolute; top: -11px; left: 24px;
+  background: var(--accent); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 12px; border-radius: 20px;
+}
+.price-card .name { font-size: 16px; font-weight: 800; margin-bottom: 2px; }
+.price-card .sub { font-size: 12px; color: var(--fg-muted); margin-bottom: 16px; }
+.price-card .price { font-size: 34px; font-weight: 900; letter-spacing: -1px; }
+.price-card .price span { font-size: 14px; font-weight: 600; color: var(--fg-muted); }
+.price-card ul { list-style: none; margin: 20px 0 24px; flex: 1; }
+.price-card ul li {
+  font-size: 13px; color: var(--fg-secondary);
+  padding: 6px 0; border-bottom: 1px dashed var(--border);
+}
+.price-card ul li:last-child { border-bottom: none; }
+.price-card ul li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+.price-card .buy {
+  display: block; text-align: center;
+  background: var(--stripe); border: 1px solid var(--border);
+  color: var(--fg); padding: 12px; border-radius: 10px;
+  font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.price-card.featured .buy { background: var(--fg); color: #fff; }
+.price-card .buy:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Case */
+.case-box {
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 28px 30px; margin: 24px 0;
+}
+.case-box .case-title { font-size: 15px; font-weight: 800; margin-bottom: 16px; }
+.case-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 12px 0; border-bottom: 1px dashed var(--border);
+  font-size: 14px;
+}
+.case-row:last-of-type { border-bottom: none; }
+.case-score {
+  font-size: 20px; font-weight: 900; min-width: 64px;
+}
+.case-score.high { color: var(--accent); }
+.case-score.low { color: var(--fg-muted); }
+.case-row .desc { color: var(--fg-secondary); font-size: 13px; line-height: 1.5; }
+
+/* Steps */
+.step-list { margin: 24px 0; }
+.step-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 18px 0; border-bottom: 1px solid var(--border);
+}
+.step-item:last-child { border-bottom: none; }
+.step-badge {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; flex-shrink: 0;
+  background: var(--fg); color: #fff;
+}
+.step-badge.accent { background: var(--accent); }
+.step-info { flex: 1; }
+.step-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.step-info p { font-size: 13px; color: var(--fg-muted); margin: 0; line-height: 1.5; }
+
+/* FAQ */
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-item .q { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.faq-item .a { font-size: 13px; color: var(--fg-muted); line-height: 1.6; }
+
+/* CTA bar */
+.cta-bar {
+  background: var(--dark); border-radius: 14px;
+  padding: 32px 30px; margin: 24px 0; text-align: center;
+}
+.cta-bar p { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.5; margin: 0 0 8px; }
+.cta-bar p .accent { color: var(--accent); }
+.cta-bar .sub { font-size: 13px; color: rgba(255,255,255,0.55); margin: 0; }
+
+footer {
+  text-align: center; padding: 48px 32px;
+  font-size: 13px; color: var(--fg-muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 680px) {
+  .hero h1 { font-size: 30px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  nav a { display: none; }
+  section { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">📄 Resume <span>Agent</span></div>
+  <div>
+    <a href="#pricing">服务与价格</a>
+    <a href="#case">案例</a>
+    <a href="#process">交付流程</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero">
+  <div class="badge">AI Resume Service</div>
+  <h1>投了几十份没回音？<br>问题大概率<span class="accent">不在你</span>，在简历。</h1>
+  <p>每份简历按 JD 六维打分 + 定向定制，不是套模板。金融/互联网/AI 行业真实求职者用过的方法，现在开放接单。</p>
+  <a class="cta" href="#pricing">看服务与价格 ↓</a>
+  <p class="note">交付形式：定制 PDF 简历 + 打分报告 · 全程线上</p>
+</div>
+
+<!-- ════════════ PRICING ════════════ -->
+<section id="pricing">
+  <h2>服务与<span class="accent">价格</span></h2>
+  <p class="intro">三个档位，按需选择。所有档位均含六维打分报告，让你知道简历差在哪、改了什么、为什么。</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="name">简历诊断</div>
+      <div class="sub">适合：想先知道问题在哪</div>
+      <div class="price">¥19.9</div>
+      <ul>
+        <li>JD 六维匹配打分（10 分制）</li>
+        <li>逐条问题清单 + 修改建议</li>
+        <li>24 小时内交付</li>
+      </ul>
+      <a class="buy" href="#buy">下单</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="tag">主推</div>
+      <div class="name">定制简历</div>
+      <div class="sub">适合：有目标岗位、要投出去</div>
+      <div class="price">¥99</div>
+      <ul>
+        <li>按 JD 定向定制 PDF 简历</li>
+        <li>六维打分：改前 vs 改后对比</li>
+        <li>STAR 拆解，数字与证据对齐</li>
+        <li>1 轮免费修改</li>
+        <li>48 小时内交付</li>
+      </ul>
+      <a class="buy" href="#buy">下单</a>
+    </div>
+
+    <div class="price-card">
+      <div class="name">定制 + 模拟面试</div>
+      <div class="sub">适合：简历投了、面试也要准备</div>
+      <div class="price">¥199</div>
+      <ul>
+        <li>含「定制简历」全部内容</li>
+        <li>按 JD 权重出 5 道模拟面试题</li>
+        <li>参考答案 + 追问逻辑</li>
+        <li>72 小时内交付</li>
+      </ul>
+      <a class="buy" href="#buy">下单</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CASE ════════════ -->
+<section id="case">
+  <h2>真实<span class="accent">案例</span></h2>
+  <p class="intro">已脱敏处理。案例来自本服务实际交付的定制过程。</p>
+
+  <div class="case-box">
+    <div class="case-title">案例一：金融行业增长运营 → AI 公司 GTM 岗</div>
+    <div class="case-row">
+      <div class="case-score low">5.2 / 10</div>
+      <div class="desc">改前：券商运营通稿式简历，JD 关键词命中率低，项目数字缺乏归因</div>
+    </div>
+    <div class="case-row">
+      <div class="case-score high">8.5 / 10</div>
+      <div class="desc">改后：按 JD 重排经历顺序，运营动作转译成 GTM 语言，每段补数据 + 归因</div>
+    </div>
+  </div>
+
+  <div class="case-box">
+    <div class="case-title">案例二：传统行业转投互联网产品运营</div>
+    <div class="case-row">
+      <div class="case-score low">4.5 / 10</div>
+      <div class="desc">改前：职能硬伤明显（JD 核心职责覆盖不足 30%）</div>
+    </div>
+    <div class="case-row">
+      <div class="case-score high">7.0 / 10</div>
+      <div class="desc">改后：诚实桥接相邻经验，聚焦可迁移能力，避免硬凑关键词被一眼识破</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PROCESS ════════════ -->
+<section id="process">
+  <h2>交付<span class="accent">流程</span></h2>
+  <p class="intro">全程线上，一般 24-72 小时交付。</p>
+
+  <div class="step-list">
+    <div class="step-item">
+      <div class="step-badge">1</div>
+      <div class="step-info"><h4>下单 + 提交材料</h4><p>发我：现简历（任意格式）+ 目标 JD 链接或截图。没有简历？可以走问答式生成。</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-badge accent">2</div>
+      <div class="step-info"><h4>六维打分 + 诊断</h4><p>行业 / 职能 / 硬性门槛 / 年限 / 语言区域 / 技能工具，10 分制，低于 5 分会如实告诉你「这岗不适合」。</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-badge accent">3</div>
+      <div class="step-info"><h4>定制输出</h4><p>按 JD 定制简历 PDF + 打分对比报告。STAR 拆解、数字证据对齐，不是换个关键词。</p></div>
+    </div>
+    <div class="step-item">
+      <div class="step-badge">4</div>
+      <div class="step-info"><h4>修改与交付</h4><p>含 1 轮免费修改（定制档及以上）。确认满意后交付最终 PDF。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FAQ ════════════ -->
+<section id="faq">
+  <h2>常见<span class="accent">问题</span></h2>
+
+  <div class="faq-item">
+    <div class="q">和 AI 自己生成 / 模板网站有什么区别？</div>
+    <div class="a">模板网站是换皮，AI 裸问是套话。这里用的是固定六维打分标准 + 按 JD 定制 + STAR 证据对齐的完整方法，交付前有真人复核，不会出现编造数字或硬凑关键词。</div>
+  </div>
+  <div class="faq-item">
+    <div class="q">我的隐私安全吗？</div>
+    <div class="a">简历只用于本次定制，交付完成后材料不会公开。案例展示均经脱敏处理。</div>
+  </div>
+  <div class="faq-item">
+    <div class="q">跨行业转行能定制吗？</div>
+    <div class="a">可以，但会先做打分诊断——如果岗位与你背景差距过大，会如实告知并给出可投的相邻岗位建议，不赚这份钱。</div>
+  </div>
+  <div class="faq-item">
+    <div class="q">多久交付？</div>
+    <div class="a">诊断 24 小时内，定制 48 小时内，套餐 72 小时内。加急可协商。</div>
+  </div>
+</section>
+
+<!-- ════════════ BUY ════════════ -->
+<section id="buy">
+  <div class="cta-bar">
+    <p>准备好投出一份<span class="accent">「像你」</span>的简历了吗？</p>
+    <p class="sub">下单走闲鱼：搜索「简历定制 AI 六维打分」 · 或微信联系（备注：简历定制）</p>
+  </div>
+</section>
+
+<footer>
+  Resume Agent · AI 简历服务 · 按 JD 定制的简历，不是模板换皮
+</footer>
+
+</body>
+</html>

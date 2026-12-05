@@ -9,12 +9,17 @@ venv/
 .venv/
 
 # Data - personal application records
-data/applications.json
-data/interviews.json
-data/projects.json
-data/resume_feedback.json
-data/daily_jobs.json
-data/daily_scan.log
+data/
+
+# Personal content - keep out of public repo (user decision 2026-12-05)
+简历/
+面试/
+投递岗位&定制化简历/
+profile/
+AIOS-Richie-email.txt
+美系公司SG名单.md
+resume-agent-oss/
+resume-agent/
 
 # Outputs
 *.pdf
