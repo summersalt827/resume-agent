@@ -29,6 +29,7 @@ agent/
   wellfound_jobs.py      # Wellfound job search
   mycareersfuture_jobs.py # MyCareersFuture job search
   daily_job_scanner.py   # Scheduled daily job scan
+  validator.py          # Anti-hallucination fact check (numbers/dates/companies, local)
 prompts/
   system_prompts.py  # Claude system prompts for each feature
 utils/
@@ -48,6 +49,7 @@ website/              # Landing page
 - System prompts in `prompts/system_prompts.py` are specialized per feature
 - Notion sync is optional — features work without it
 - Job scrapers push results into the applicant tracker flow
+- **Fact check after every customization**: `agent/customizer.py` automatically runs `agent/validator.py` (`verify_facts`) — every number/date/company/email/phone in the output must exist in the source resume or JD; mismatches print a ⚠️ report. Menu item 17 runs it manually. Never keep invented facts.
 
 ## Resume generation rules (CRITICAL)
 

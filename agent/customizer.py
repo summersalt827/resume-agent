@@ -150,4 +150,9 @@ def run_customize(resume_path: str | None = None, jd_text: str | None = None):
     except Exception:
         pass
 
+    # Fact-check generated resume against source resume + JD (local, no LLM)
+    from agent.validator import verify_facts, print_report
+    report = verify_facts(resume_content, full_text, jd_text)
+    print_report(report)
+
     return full_text

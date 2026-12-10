@@ -53,6 +53,7 @@ def show_menu():
         ("14", "📋 简历模板", "管理行业级简历模板 (fintech/web3/AI/LaTeX)"),
         ("15", "🔌 渠道管理", "注册/删除/测试岗位搜索渠道"),
         ("16", "🎯 ATS 命中检查", "JD 关键词 vs 简历词频命中表（本地运行，不耗 LLM）"),
+        ("17", "🛡️ 事实核对", "核对生成简历的数字/日期/公司名 vs 源简历，防 AI 编造（本地运行）"),
         ("0", "🚪 退出", ""),
     ]
     for num, label, desc in options:
@@ -67,7 +68,7 @@ def main():
 
     while True:
         show_menu()
-        choice = Prompt.ask("请选择", choices=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","0"], default="1")
+        choice = Prompt.ask("请选择", choices=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","0"], default="1")
 
         try:
             if choice == "1":
@@ -125,6 +126,9 @@ def main():
             elif choice == "16":
                 from agent.ats_check import run_ats_check
                 run_ats_check()
+            elif choice == "17":
+                from agent.validator import run_verify
+                run_verify()
             elif choice == "0":
                 console.print("\n[bold green]再见！祝你求职顺利 🎉[/bold green]\n")
                 break

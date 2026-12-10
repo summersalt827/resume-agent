@@ -1,5 +1,9 @@
 <img src="website/img-hero.png" alt="Resume Agent" width="100%">
 
+[![CI](https://github.com/summersalt827/resume-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/summersalt827/resume-agent/actions)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0F172A.svg)](SKILL.md)
+[![MIT License](https://img.shields.io/badge/license-MIT-2563EB.svg)](LICENSE)
+
 AI-powered resume assistant — match scoring, generation, customization, translation, job scraping, and interview prep. All from the terminal.
 
 ## Quick Start
@@ -20,6 +24,15 @@ echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env
 resume-agent
 ```
 
+### Install as an Agent Skill (Claude Code / Cursor)
+
+```bash
+./install.sh
+```
+
+Installs `SKILL.md` to `~/.claude/skills/resume-agent/` and the CLI via pip.
+Then just tell your coding agent: 「帮我定制简历」 / 「给这个 JD 打匹配分」.
+
 ## Features
 
 <img src="website/img-features.png" alt="Features" width="100%">
@@ -34,6 +47,7 @@ resume-agent
 | 6 | **Projects** | CRUD for project experience, referenced during optimization |
 | 7 | **Tracker** | Full application lifecycle tracking + end-of-day review |
 | 8 | **Job Scraping** | Search LinkedIn / Wellfound / MyCareersFuture, AI translates JDs |
+| 9 | **Fact Check** | Verify every number/date/company in a generated resume against the source (local, no LLM) — no invented facts |
 
 ## Workflow & Scoring
 
@@ -94,7 +108,8 @@ resume-agent/
 │   ├── job_scraper_menu.py  # Unified scraper menu
 │   ├── daily_job_scanner.py # Automated daily scan
 │   ├── project_experience.py # Project CRUD
-│   └── applicant_tracker.py # Application + interview tracking
+│   ├── applicant_tracker.py # Application + interview tracking
+│   └── validator.py          # Anti-hallucination fact check (numbers/dates/companies)
 ├── prompts/                 # Claude system prompts
 ├── utils/                   # Resume parsing, formatting, Notion sync
 ├── data/                    # JSON storage
