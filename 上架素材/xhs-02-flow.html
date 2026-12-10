@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    --bg: #faf9f5; --card: #ffffff; --dark: #1a1918;
+    --fg1: #141413; --fg2: #30302e; --fg3: #87867f;
+    --border: #e8e6dc; --accent: #d97757; --accent-light: #fdf0eb;
+    --accent-border: #f5dbd0; --green: #629987;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px; height: 1440px; background: var(--bg);
+    font-family: Inter, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    overflow: hidden;
+  }
+  .top-bar { height: 4px; background: var(--accent); }
+  .wrap { padding: 0 56px; }
+
+  .hero { text-align: center; padding: 84px 0 52px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 17px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent); background: var(--accent-light);
+    border: 1.5px solid var(--accent-border); border-radius: 100vw;
+    padding: 12px 24px; margin-bottom: 32px;
+  }
+  .hero-badge-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .hero h1 { font-size: 60px; font-weight: 800; line-height: 1.2; color: var(--fg1); letter-spacing: -1px; }
+  .hero .sub { font-size: 23px; color: var(--fg2); margin-top: 22px; font-weight: 500; }
+
+  .grid-wrap { position: relative; margin-top: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .side {
+    border-radius: 22px; padding: 36px 32px;
+  }
+  .side.old { background: #f5f4ed; border: 1px solid var(--border); }
+  .side.new { background: var(--accent-light); border: 1.5px solid var(--accent-border); }
+  .side .tag {
+    font-size: 15px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .side.old .tag { color: var(--fg3); }
+  .side.new .tag { color: var(--accent); }
+  .side h2 { font-size: 30px; font-weight: 800; margin-bottom: 22px; color: var(--fg1); }
+  .side ul { list-style: none; }
+  .side li {
+    font-size: 19px; color: var(--fg2); line-height: 1.5;
+    padding: 14px 0; border-top: 1px dashed var(--border);
+  }
+  .side li:first-child { border-top: none; }
+  .side li .x { color: var(--fg3); font-weight: 700; margin-right: 8px; }
+  .side.new li .x { color: var(--green); }
+
+  .vs {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--dark); color: #faf9f5;
+    font-size: 20px; font-weight: 800; letter-spacing: 2px;
+    padding: 10px 22px; border-radius: 100vw;
+  }
+
+  .insight {
+    background: var(--dark); border-radius: 24px;
+    padding: 46px 52px; text-align: center; margin-top: 64px;
+  }
+  .insight-label {
+    font-size: 14px; font-weight: 700; letter-spacing: 2px;
+    color: #a1a09e; margin-bottom: 14px;
+  }
+  .insight-text { font-size: 31px; font-weight: 700; color: #faf9f5; line-height: 1.5; }
+  .insight-text .hl { color: var(--accent); }
+
+  .footer { text-align: center; margin-top: 40px; font-size: 16px; color: var(--fg3); }
+</style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <div class="wrap" style="position:relative">
+    <div class="hero">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>为什么初筛不过</div>
+      <h1>两种投法，两种结果</h1>
+      <p class="sub">初筛那台机器，只看关键词</p>
+    </div>
+
+    <div class="grid-wrap">
+    <div class="grid">
+      <div class="side old">
+        <div class="tag">通用简历 · 海投</div>
+        <h2>一份简历投 50 家</h2>
+        <ul>
+          <li><span class="x">✕</span>HR 扫 10 秒找不到匹配词</li>
+          <li><span class="x">✕</span>经历是真的，岗位「不像」</li>
+          <li><span class="x">✕</span>初筛机器直接过滤</li>
+        </ul>
+      </div>
+      <div class="side new">
+        <div class="tag">JD 匹配 · 定制</div>
+        <h2>每句话对着 JD 写</h2>
+        <ul>
+          <li><span class="x">✓</span>每个 bullet 命中一个 JD 原词</li>
+          <li><span class="x">✓</span>六维打分先找差距再改</li>
+          <li><span class="x">✓</span>改动点全可解释</li>
+        </ul>
+      </div>
+    </div>
+    <div class="vs">VS</div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">KEY INSIGHT</div>
+      <p class="insight-text">初筛机器只认 <span class="hl">JD 里的词</span></p>
+    </div>
+
+    <div class="footer">发我 JD 截图 + 简历，先看能不能做 · 首单 ¥10</div>
+  </div>
+</body>
+</html>

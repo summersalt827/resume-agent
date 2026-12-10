@@ -241,5 +241,17 @@ def run_interview_prep():
         console.print(questions)
         console.print("─" * 60)
 
+        # 面试弹药落盘（货物化：出题不再只留在控制台）
+        ammo_dir = INTERVIEW_DIR / company
+        ammo_dir.mkdir(parents=True, exist_ok=True)
+        ammo_path = ammo_dir / f"{company}-{role}-面试弹药-{datetime.now().strftime('%Y%m%d')}.md"
+        ammo_path.write_text(
+            f"# {company} — {role} 面试弹药\n\n"
+            f"> 生成日期: {datetime.now().strftime('%Y-%m-%d %H:%M')}\n\n"
+            f"{questions}\n",
+            encoding="utf-8",
+        )
+        console.print(f"[green]面试弹药已保存: {ammo_path}[/green]")
+
         if mode == "1" and Prompt.ask("\n开始模拟面试?", choices=["y", "n"], default="y") == "y":
             _run_mock_interview(questions, company, role)

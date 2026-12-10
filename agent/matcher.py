@@ -1,5 +1,6 @@
 """Match and score all resume versions against a job description."""
 
+from datetime import datetime
 from pathlib import Path
 
 from rich.console import Console
@@ -12,6 +13,7 @@ from prompts.system_prompts import MATCHER_SYSTEM
 console = Console()
 
 RESUME_DIR = Path(__file__).resolve().parent.parent / "简历"
+OUT_DIR = Path(__file__).resolve().parent.parent / "投递岗位&定制化简历" / "_诊断报告"
 
 
 def _pick_best_file(files: list[Path]) -> Path:
@@ -106,9 +108,12 @@ def run_matcher(jd_text: str | None = None) -> tuple[str, str] | None:
     console.print("\n[bold]正在分析匹配度...[/bold]\n")
     messages = [{"role": "user", "content": prompt}]
 
+    parts: list[str] = []
     for token in stream_claude(messages, system=MATCHER_SYSTEM):
+        parts.append(token)
         console.print(token, end="", highlight=False)
     console.print()
+    report = "".join(parts)
 
     # Let user pick version to customize
     version_names = list(versions.keys())
@@ -119,6 +124,22 @@ def run_matcher(jd_text: str | None = None) -> tuple[str, str] | None:
     console.print(f"  [bold]0[/bold]  跳过，不定制\n")
 
     choice = Prompt.ask("请选择", choices=choices, default="0")
+
+    # 诊断报告落盘（货物化：打分过程不再只留在控制台）
+    selected = version_names[int(choice) - 1] if choice != "0" else "未选择"
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y-%m-%d %H:%M")
+    report_path = OUT_DIR / f"诊断报告-{datetime.now().strftime('%Y%m%d-%H%M')}.md"
+    jd_short = jd_text if len(jd_text) <= 800 else jd_text[:800] + "..."
+    report_path.write_text(
+        f"# 简历匹配诊断报告\n\n"
+        f"> 生成时间: {ts} · 简历版本: {len(version_names)} 个 · 选定: {selected}\n\n"
+        f"## 目标 JD\n\n{jd_short}\n\n"
+        f"## 六维评分\n\n{report}\n",
+        encoding="utf-8",
+    )
+    console.print(f"[green]诊断报告已保存: {report_path}[/green]")
+
     if choice == "0":
         return None
 

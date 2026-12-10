@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    --bg: #faf9f5; --card: #ffffff; --dark: #1a1918;
+    --fg1: #141413; --fg2: #30302e; --fg3: #87867f;
+    --border: #e8e6dc; --accent: #d97757; --accent-light: #fdf0eb;
+    --accent-border: #f5dbd0; --green: #629987; --green-light: #ebf5f1;
+    --blue: #6a9bcc; --blue-light: #eef4fa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px; height: 1350px; background: var(--bg);
+    font-family: Inter, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    overflow: hidden;
+  }
+  .top-bar { height: 4px; background: var(--accent); }
+  .wrap { padding: 0 56px; }
+
+  .hero { text-align: center; padding: 72px 0 44px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 16px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); background: var(--accent-light);
+    border: 1.5px solid var(--accent-border); border-radius: 100vw;
+    padding: 11px 22px; margin-bottom: 30px; text-transform: uppercase;
+  }
+  .hero-badge-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .hero h1 {
+    font-size: 64px; font-weight: 800; line-height: 1.14;
+    color: var(--fg1); letter-spacing: -1.5px;
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero .sub {
+    font-size: 23px; color: var(--fg2); margin-top: 22px;
+    line-height: 1.55; font-weight: 500;
+  }
+
+  .flow { display: flex; align-items: center; justify-content: center; margin: 18px 0 30px; }
+  .flow-step { text-align: center; flex: 1; }
+  .flow-step .icon-box {
+    width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 800;
+  }
+  .flow-step .l1 { background: var(--accent-light); color: var(--accent); }
+  .flow-step .l2 { background: var(--green-light); color: var(--green); }
+  .flow-step .l3 { background: var(--blue-light); color: var(--blue); }
+  .flow-step .t { font-size: 21px; font-weight: 700; color: var(--fg1); }
+  .flow-step .d { font-size: 15px; color: var(--fg3); margin-top: 5px; }
+  .flow-arrow { font-size: 28px; color: var(--fg3); padding: 0 6px; }
+
+  .specs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .spec-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 24px 18px; text-align: center;
+  }
+  .spec-card .val { font-size: 30px; font-weight: 800; color: var(--accent); }
+  .spec-card .val.green { color: var(--green); }
+  .spec-card .val.blue { color: var(--blue); }
+  .spec-card .k { font-size: 15px; color: var(--fg2); margin-top: 8px; font-weight: 600; }
+
+  .insight {
+    background: var(--dark); border-radius: 22px;
+    padding: 40px 48px; text-align: center; margin-top: 40px;
+  }
+  .insight-label {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    color: #a1a09e; margin-bottom: 12px;
+  }
+  .insight-text { font-size: 29px; font-weight: 700; color: #faf9f5; line-height: 1.45; }
+  .insight-text .hl { color: var(--accent); }
+
+  .footer { text-align: center; margin-top: 34px; font-size: 15px; color: var(--fg3); }
+</style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Job-Search Agent</div>
+      <h1>50+ applications.<br>Zero interviews?</h1>
+      <p class="sub">It's probably not you —<br>your resume is missing the <b style="color:var(--accent)">6 words</b> between it and the JD.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="icon-box l1">1</div>
+        <div class="t">Send your JD</div>
+        <div class="d">screenshot is fine</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="icon-box l2">2</div>
+        <div class="t">6-dimension score</div>
+        <div class="d">gaps, in one view</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="icon-box l3">3</div>
+        <div class="t">Tailored resume</div>
+        <div class="d">every bullet hits a JD word</div>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec-card"><div class="val">Free</div><div class="k">during launch</div></div>
+      <div class="spec-card"><div class="val green">24-72h</div><div class="k">delivery</div></div>
+      <div class="spec-card"><div class="val blue">Feedback</div><div class="k">all we ask in return</div></div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">KEY INSIGHT</div>
+      <p class="insight-text">Look like the role <span class="hl">you're applying for</span></p>
+    </div>
+
+    <div class="footer">Free during launch · DM your JD + resume</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    --bg: #faf9f5; --card: #ffffff; --dark: #1a1918;
+    --fg1: #141413; --fg2: #30302e; --fg3: #87867f;
+    --border: #e8e6dc; --accent: #d97757; --accent-light: #fdf0eb;
+    --accent-border: #f5dbd0; --green: #629987; --green-light: #ebf5f1;
+    --blue: #6a9bcc; --blue-light: #eef4fa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px; height: 1440px; background: var(--bg);
+    font-family: Inter, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    overflow: hidden;
+  }
+  .top-bar { height: 4px; background: var(--accent); }
+  .wrap { padding: 0 56px; }
+
+  .hero { text-align: center; padding: 76px 0 44px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 17px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent); background: var(--accent-light);
+    border: 1.5px solid var(--accent-border); border-radius: 100vw;
+    padding: 12px 24px; margin-bottom: 30px;
+  }
+  .hero-badge-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .hero h1 { font-size: 58px; font-weight: 800; line-height: 1.2; color: var(--fg1); letter-spacing: -1px; }
+  .hero .sub { font-size: 22px; color: var(--fg2); margin-top: 20px; font-weight: 500; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+  .c-card { border-radius: 20px; padding: 30px 28px; }
+  .c-card.old { background: #f5f4ed; border: 1px solid var(--border); }
+  .c-card.new { background: var(--green-light); border: 1.5px solid #cfe4dc; }
+  .c-card .tag { font-size: 15px; font-weight: 800; letter-spacing: 1px; margin-bottom: 16px; }
+  .c-card.old .tag { color: var(--fg3); }
+  .c-card.new .tag { color: var(--green); }
+  .c-card .en {
+    font-size: 20px; color: var(--fg1); line-height: 1.55; font-weight: 500;
+  }
+  .c-card .en b { color: var(--accent); }
+  .c-card.new .en b { color: var(--green); }
+  .c-card .zh { font-size: 15px; color: var(--fg3); margin-top: 12px; line-height: 1.5; }
+
+  .marks { margin-top: 26px; }
+  .mark {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 22px; margin-bottom: 12px;
+  }
+  .mark .from {
+    font-size: 17px; color: var(--fg3); font-weight: 600;
+    text-decoration: line-through; white-space: nowrap;
+  }
+  .mark .arrow { color: var(--fg3); font-size: 20px; }
+  .mark .to {
+    display: inline-flex; background: var(--green-light); color: var(--green);
+    font-weight: 800; font-size: 17px; padding: 5px 14px; border-radius: 9px;
+  }
+  .mark .why { font-size: 15px; color: var(--fg2); margin-left: auto; }
+
+  .insight {
+    background: var(--dark); border-radius: 24px;
+    padding: 42px 52px; text-align: center; margin-top: 30px;
+  }
+  .insight-label {
+    font-size: 14px; font-weight: 700; letter-spacing: 2px;
+    color: #a1a09e; margin-bottom: 12px;
+  }
+  .insight-text { font-size: 29px; font-weight: 700; color: #faf9f5; line-height: 1.5; }
+  .insight-text .hl { color: var(--accent); }
+
+  .footer { text-align: center; margin-top: 30px; font-size: 16px; color: var(--fg3); }
+</style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>真实样例 · Aspire CRM Intern</div>
+      <h1>同一个你，不同的翻译</h1>
+      <p class="sub">不是重写经历，是翻译成 JD 的语言</p>
+    </div>
+
+    <div class="compare">
+      <div class="c-card old">
+        <div class="tag">修改前 · 通用版</div>
+        <p class="en"><b>Growth leader</b> with 10+ years of experience across securities, fintech, and blockchain platforms, <b>driving user acquisition</b>, activation, retention...</p>
+        <p class="zh">投什么都用这一段，JD 要的 CRM 一个词没出现</p>
+      </div>
+      <div class="c-card new">
+        <div class="tag">修改后 · JD 定制版</div>
+        <p class="en"><b>AI-native operator</b> with 11 years of experience in <b>lifecycle messaging, CRM operations</b>, and content systems...</p>
+        <p class="zh">JD 里的 CRM operations / messaging 原词直接命中</p>
+      </div>
+    </div>
+
+    <div class="marks">
+      <div class="mark">
+        <span class="from">Growth leader</span>
+        <span class="arrow">→</span>
+        <span class="to">AI-native operator</span>
+        <span class="why">JD 要 operator，不是 leader</span>
+      </div>
+      <div class="mark">
+        <span class="from">driving acquisition</span>
+        <span class="arrow">→</span>
+        <span class="to">lifecycle messaging</span>
+        <span class="why">JD 原词</span>
+      </div>
+      <div class="mark">
+        <span class="from">（无 CRM 词）</span>
+        <span class="arrow">→</span>
+        <span class="to">CRM operations</span>
+        <span class="why">JD 原词，直接命中</span>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">KEY INSIGHT</div>
+      <p class="insight-text">每个改动点，都能对应 JD 里的 <span class="hl">一个词</span></p>
+    </div>
+
+    <div class="footer">发我 JD 截图 + 简历，先看能不能做 · 首单 ¥10</div>
+  </div>
+</body>
+</html>

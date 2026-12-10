@@ -52,6 +52,7 @@ def show_menu():
         ("13", "🚀 Setup 初始化", "引导式导入 CV/证书/LinkedIn/推荐信"),
         ("14", "📋 简历模板", "管理行业级简历模板 (fintech/web3/AI/LaTeX)"),
         ("15", "🔌 渠道管理", "注册/删除/测试岗位搜索渠道"),
+        ("16", "🎯 ATS 命中检查", "JD 关键词 vs 简历词频命中表（本地运行，不耗 LLM）"),
         ("0", "🚪 退出", ""),
     ]
     for num, label, desc in options:
@@ -66,7 +67,7 @@ def main():
 
     while True:
         show_menu()
-        choice = Prompt.ask("请选择", choices=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","0"], default="1")
+        choice = Prompt.ask("请选择", choices=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","0"], default="1")
 
         try:
             if choice == "1":
@@ -82,6 +83,9 @@ def main():
                     resume_path, jd_text = result
                     from agent.customizer import run_customize
                     run_customize(resume_path=resume_path, jd_text=jd_text)
+                    if Confirm.ask("\n顺手生成配套 Cover Letter?", default=True):
+                        from agent.cover_letter import run_cover_letter
+                        run_cover_letter()
             elif choice == "4":
                 from agent.customizer import run_customize
                 run_customize()
@@ -118,6 +122,9 @@ def main():
             elif choice == "15":
                 from agent.portal_manager import run_portal_manager
                 run_portal_manager()
+            elif choice == "16":
+                from agent.ats_check import run_ats_check
+                run_ats_check()
             elif choice == "0":
                 console.print("\n[bold green]再见！祝你求职顺利 🎉[/bold green]\n")
                 break

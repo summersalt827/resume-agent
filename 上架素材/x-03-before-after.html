@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root {
+    --bg: #faf9f5; --card: #ffffff; --dark: #1a1918;
+    --fg1: #141413; --fg2: #30302e; --fg3: #87867f;
+    --border: #e8e6dc; --accent: #d97757; --accent-light: #fdf0eb;
+    --accent-border: #f5dbd0; --green: #629987; --green-light: #ebf5f1;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px; height: 1350px; background: var(--bg);
+    font-family: Inter, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    overflow: hidden;
+  }
+  .top-bar { height: 4px; background: var(--accent); }
+  .wrap { padding: 0 56px; }
+
+  .hero { text-align: center; padding: 58px 0 36px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--accent); background: var(--accent-light);
+    border: 1.5px solid var(--accent-border); border-radius: 100vw;
+    padding: 10px 20px; margin-bottom: 24px; text-transform: uppercase;
+  }
+  .hero-badge-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .hero h1 { font-size: 50px; font-weight: 800; line-height: 1.18; color: var(--fg1); letter-spacing: -1.5px; }
+  .hero .sub { font-size: 21px; color: var(--fg2); margin-top: 16px; font-weight: 500; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+  .c-card { border-radius: 18px; padding: 24px 24px; }
+  .c-card.old { background: #f5f4ed; border: 1px solid var(--border); }
+  .c-card.new { background: var(--green-light); border: 1.5px solid #cfe4dc; }
+  .c-card .tag { font-size: 14px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 12px; text-transform: uppercase; }
+  .c-card.old .tag { color: var(--fg3); }
+  .c-card.new .tag { color: var(--green); }
+  .c-card .en { font-size: 19px; color: var(--fg1); line-height: 1.5; font-weight: 500; }
+  .c-card .en b { color: var(--accent); }
+  .c-card.new .en b { color: var(--green); }
+  .c-card .zh { font-size: 14px; color: var(--fg3); margin-top: 10px; line-height: 1.45; }
+
+  .marks { margin-top: 20px; }
+  .mark {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 18px; margin-bottom: 10px;
+  }
+  .mark .from {
+    font-size: 16px; color: var(--fg3); font-weight: 600;
+    text-decoration: line-through; white-space: nowrap;
+  }
+  .mark .arrow { color: var(--fg3); font-size: 18px; }
+  .mark .to {
+    display: inline-flex; background: var(--green-light); color: var(--green);
+    font-weight: 800; font-size: 16px; padding: 4px 12px; border-radius: 8px;
+  }
+  .mark .why { font-size: 14px; color: var(--fg2); margin-left: auto; }
+
+  .insight {
+    background: var(--dark); border-radius: 20px;
+    padding: 30px 44px; text-align: center; margin-top: 24px;
+  }
+  .insight-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    color: #a1a09e; margin-bottom: 8px;
+  }
+  .insight-text { font-size: 25px; font-weight: 700; color: #faf9f5; line-height: 1.45; }
+  .insight-text .hl { color: var(--accent); }
+
+  .footer { text-align: center; margin-top: 24px; font-size: 15px; color: var(--fg3); }
+</style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Real Example · Aspire CRM Intern</div>
+      <h1>Same person,<br>different translation</h1>
+      <p class="sub">Not rewriting your story — translating it into the JD's language</p>
+    </div>
+
+    <div class="compare">
+      <div class="c-card old">
+        <div class="tag">Before · Generic</div>
+        <p class="en"><b>Growth leader</b> with 10+ years of experience across securities, fintech, and blockchain platforms, <b>driving user acquisition</b>, activation, retention...</p>
+        <p class="zh">Used for every job — zero mention of the CRM words the JD asks for</p>
+      </div>
+      <div class="c-card new">
+        <div class="tag">After · JD-Tailored</div>
+        <p class="en"><b>AI-native operator</b> with 11 years of experience in <b>lifecycle messaging, CRM operations</b>, and content systems...</p>
+        <p class="zh">CRM operations / messaging — the JD's exact words</p>
+      </div>
+    </div>
+
+    <div class="marks">
+      <div class="mark">
+        <span class="from">Growth leader</span>
+        <span class="arrow">→</span>
+        <span class="to">AI-native operator</span>
+        <span class="why">The JD wants an operator, not a leader</span>
+      </div>
+      <div class="mark">
+        <span class="from">driving acquisition</span>
+        <span class="arrow">→</span>
+        <span class="to">lifecycle messaging</span>
+        <span class="why">JD's exact words</span>
+      </div>
+      <div class="mark">
+        <span class="from">(no CRM words)</span>
+        <span class="arrow">→</span>
+        <span class="to">CRM operations</span>
+        <span class="why">JD's exact words, direct hit</span>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">KEY INSIGHT</div>
+      <p class="insight-text">Every change maps to <span class="hl">one word in the JD</span></p>
+    </div>
+
+    <div class="footer">Free during launch · Send your JD + resume</div>
+  </div>
+</body>
+</html>
