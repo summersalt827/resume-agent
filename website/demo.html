@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Demo — Resume Agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #ffffff; --fg: #141413; --fg-secondary: #3a3a35; --fg-muted: #8a8983;
+  --accent: #d94f1a; --accent-light: #fff6f2; --border: #e8e6dc;
+  --stripe: #faf9f5; --dark: #1a1918; --green: #1a7f37; --red: #cf222e;
+}
+body { font-family: 'Inter', sans-serif; background: #fff; color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); padding: 14px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+nav .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+nav .logo span { color: var(--accent); }
+nav a { font-size: 13px; color: var(--fg-muted); text-decoration: none; margin-left: 24px; font-weight: 500; }
+nav a:hover { color: var(--fg); }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 48px 32px 80px; }
+h1 { font-size: 34px; font-weight: 900; letter-spacing: -1px; }
+h1 .accent { color: var(--accent); }
+.sub { color: var(--fg-muted); margin: 12px 0 36px; font-size: 15px; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+.card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+.card label { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--fg-muted); text-transform: uppercase; display: block; margin-bottom: 10px; }
+textarea {
+  width: 100%; min-height: 260px; border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; font-size: 13px; font-family: inherit; color: var(--fg-secondary);
+  resize: vertical; line-height: 1.5;
+}
+textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+.actions { margin: 20px 0; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+button {
+  background: var(--dark); color: #fff; border: none; border-radius: 10px;
+  padding: 13px 26px; font-size: 15px; font-weight: 700; cursor: pointer;
+  font-family: inherit;
+}
+button.primary { background: var(--accent); }
+button:disabled { opacity: 0.5; cursor: wait; }
+button.secondary { background: var(--stripe); color: var(--fg); border: 1px solid var(--border); }
+
+#result { display: none; }
+.coverage {
+  background: var(--dark); color: #fff; border-radius: 14px;
+  padding: 20px 26px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.coverage .pct { font-size: 30px; font-weight: 900; color: var(--accent); }
+.coverage .lbl { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+th { text-align: left; padding: 10px 12px; font-weight: 700; font-size: 11px; letter-spacing: 1px; color: var(--fg-muted); text-transform: uppercase; border-bottom: 2px solid var(--border); }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--fg-secondary); }
+.hit-yes { color: var(--green); font-weight: 700; }
+.hit-no { color: var(--red); font-weight: 700; }
+
+.miss-box { background: var(--stripe); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 16px 22px; margin: 16px 0; }
+.miss-box h3 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.miss-box code { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; margin: 3px 4px 3px 0; display: inline-block; font-size: 12px; }
+
+#scoreBox { display: none; background: var(--accent-light); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin: 16px 0; }
+.note { font-size: 12px; color: var(--fg-muted); margin-top: 8px; }
+footer { text-align: center; padding: 40px 32px; font-size: 13px; color: var(--fg-muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">📄 Resume <span>Agent</span></div>
+  <div><a href="/index.html">Home</a><a href="/demo.html">Live Demo</a><a href="/service.html">Hire Me</a></div>
+</nav>
+
+<div class="wrap">
+  <h1>Try it live — <span class="accent">zero install</span></h1>
+  <p class="sub">Paste a job description and your resume. Get an ATS keyword hit table + coverage rate in seconds. Runs locally — no account, no API key, nothing leaves this demo.</p>
+
+  <div class="grid">
+    <div class="card">
+      <label for="jd">Job description</label>
+      <textarea id="jd" placeholder="Paste the JD here — e.g. Growth PM role with SQL, A/B testing, lifecycle marketing…"></textarea>
+    </div>
+    <div class="card">
+      <label for="resume">Your resume</label>
+      <textarea id="resume" placeholder="Paste your resume text here…"></textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="runAts" onclick="runAts()">Run ATS check</button>
+    <button id="runScore" onclick="runScore()">AI match score (0-10)</button>
+    <button id="runMock" onclick="runMock()">Mock interview questions</button>
+    <span class="note" id="status"></span>
+  </div>
+
+  <div id="result">
+    <div class="coverage">
+      <div><div class="lbl">ATS KEYWORD COVERAGE</div><div class="pct" id="covPct">—</div></div>
+      <div class="lbl" id="covDetail"></div>
+    </div>
+    <div id="scoreBox"></div>
+    <div id="mockBox" style="display:none"></div>
+    <div class="table-wrap" style="overflow-x:auto">
+      <table id="hitTable">
+        <thead><tr><th>#</th><th>JD keyword</th><th>JD weight</th><th>In resume</th><th>Count</th><th>First location</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="miss-box" id="missBox" style="display:none">
+      <h3>Missing keywords — weave these into your resume</h3>
+      <div id="missList"></div>
+    </div>
+    <p class="note">Each ❌ keyword = one "word gap" between your resume and the JD. Translate real experience into these words — never invent.</p>
+  </div>
+</div>
+
+<footer>Resume Agent · Open Source · Built with Claude Code</footer>
+
+<script>
+async function post(path, body) {
+  const r = await fetch(path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body),
+  });
+  return r.json();
+}
+
+async function runAts() {
+  const jd = document.getElementById('jd').value.trim();
+  const resume = document.getElementById('resume').value.trim();
+  if (!jd || !resume) { alert('Paste both a JD and a resume first.'); return; }
+  const btn = document.getElementById('runAts');
+  btn.disabled = true; btn.textContent = 'Running…';
+  try {
+    const d = await post('/api/ats', {jd, resume});
+    if (d.error) throw new Error(d.error);
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('covPct').textContent = d.coverage.split(' ')[0];
+    document.getElementById('covDetail').textContent = `${d.hits} of ${d.total} JD keywords found in your resume`;
+    const tb = document.querySelector('#hitTable tbody');
+    tb.innerHTML = d.rows.map((r, i) => `
+      <tr><td>${i+1}</td><td>${r.keyword}</td><td>${r.weight}</td>
+      <td class="${r.hit ? 'hit-yes' : 'hit-no'}">${r.hit ? '✓ hit' : '✗ miss'}</td>
+      <td>${r.count}</td><td>${(r.location || '—').replace(/</g,'&lt;')}</td></tr>`).join('');
+    const mb = document.getElementById('missBox');
+    if (d.missing.length) {
+      mb.style.display = 'block';
+      document.getElementById('missList').innerHTML = d.missing.map(m => `<code>${m}</code>`).join('');
+    } else {
+      mb.style.display = 'none';
+    }
+  } catch (e) {
+    document.getElementById('status').textContent = 'Error: ' + e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Run ATS check';
+  }
+}
+
+async function runMock() {
+  const jd = document.getElementById('jd').value.trim();
+  const resume = document.getElementById('resume').value.trim();
+  if (!jd || !resume) { alert('Paste both a JD and a resume first.'); return; }
+  const btn = document.getElementById('runMock');
+  btn.disabled = true; btn.textContent = 'Generating…';
+  try {
+    const d = await post('/api/mockinterview', {jd, resume});
+    const box = document.getElementById('mockBox');
+    if (d.error) {
+      box.style.display = 'block';
+      box.innerHTML = `<div class="miss-box"><h3>Mock interview</h3>AI generation unavailable right now (${d.error}).</div>`;
+      return;
+    }
+    box.style.display = 'block';
+    box.innerHTML = '<h3 style="font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#d94f1a;margin-bottom:12px">Mock interview — JD-weighted</h3>' +
+      d.questions.map((x, i) => `
+      <div class="card" style="margin-bottom:12px">
+        <div style="font-weight:800;font-size:15px">Q${i+1}. ${x.q}</div>
+        <div style="font-size:13px;color:#3a3a35;margin-top:8px"><strong>Follow-up:</strong> ${x.followup}</div>
+        <div style="font-size:12px;color:#8a8983;margin-top:6px"><strong>Strong answer needs:</strong> ${x.strong_answer_needs}</div>
+      </div>`).join('');
+    document.getElementById('result').style.display = 'block';
+  } catch (e) {
+    document.getElementById('status').textContent = 'Error: ' + e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Mock interview questions';
+  }
+}
+
+async function runScore() {
+  const jd = document.getElementById('jd').value.trim();
+  const resume = document.getElementById('resume').value.trim();
+  if (!jd || !resume) { alert('Paste both a JD and a resume first.'); return; }
+  const btn = document.getElementById('runScore');
+  btn.disabled = true; btn.textContent = 'Scoring…';
+  try {
+    const d = await post('/api/score', {jd, resume});
+    const box = document.getElementById('scoreBox');
+    if (d.error) {
+      box.style.display = 'block';
+      box.innerHTML = `AI scoring unavailable right now (${d.error}) — the ATS check above still works.`;
+      return;
+    }
+    box.style.display = 'block';
+    const dims = [['industry','Industry'],['function','Function'],['hard_reqs','Hard reqs'],['years','Years'],['language','Language'],['skills','Skills']];
+    box.innerHTML = `<strong style="font-size:17px">AI match score: ${d.total}/10 — ${d.verdict}</strong><br>
+      <span style="font-size:13px;color:#8a8983">${dims.map(([k,l]) => `${l} ${d.scores[k]}`).join(' · ')}</span><br>
+      <span style="font-size:13px">${d.one_line}</span>`;
+    document.getElementById('result').style.display = 'block';
+  } catch (e) {
+    document.getElementById('status').textContent = 'Error: ' + e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = 'AI match score (0-10)';
+  }
+}
+</script>
+</body>
+</html>

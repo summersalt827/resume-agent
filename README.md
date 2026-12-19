@@ -6,6 +6,20 @@
 
 AI-powered resume assistant — match scoring, generation, customization, translation, job scraping, and interview prep. All from the terminal.
 
+**AI resume builder · ATS resume checker · JD match scoring · mock interview generator · job application tracker** — one open-source loop for job seekers.
+
+## Try it instantly — no install
+
+Paste a JD and your resume in the browser, get results in seconds:
+
+**▶ Live demo: https://laden-bargain-corner-else.trycloudflare.com** *(Shipmas build; link may rotate — the same engine runs locally via `website/`)*
+
+- **ATS keyword gap report** — 100% local, no API calls, instant
+- **AI match score** — 6 dimensions, 0-10, with verdict
+- **Mock interview** — JD-weighted scenario questions + follow-ups
+
+The CLI below is the full pipeline for power users; the web demo is the zero-friction way to try the engine.
+
 ## Quick Start
 
 ```bash
@@ -115,6 +129,22 @@ resume-agent/
 ├── data/                    # JSON storage
 └── website/                 # Project website
 ```
+
+## Use cases
+
+- **Applying to many roles**: score every JD against your resume versions in seconds; only apply where you score 8+
+- **ATS rejections**: find the exact keywords the ATS wants but your resume lacks, then close the gaps with real experience
+- **Interview readiness**: get JD-weighted mock questions the moment you tailor a resume — drill before the invite arrives
+- **Job search ops**: scrape LinkedIn / Wellfound / MyCareersFuture into one pool, track every application to feedback
+
+## How it compares
+
+| Tool | Focus | Resume Agent difference |
+|------|-------|------------------------|
+| Reactive-Resume | Visual resume builder (privacy-first) | AI tailoring + JD scoring, not just formatting |
+| Resume-Matcher | 6-dim JD scoring (local LLM) | Adds fact-checked customization, interview prep, job scraping in one loop |
+| career-ops | Full-stack job search agent | Your API key, your data, your machine — no SaaS account, MIT license |
+| ai-job-search | "Fork it and own it" job search | Focused resume side + anti-hallucination validator on every output |
 
 ## Tech Stack
 
